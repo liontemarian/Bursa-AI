@@ -1,0 +1,66 @@
+BURSA AI - versiunea 1 (100% locala)
+=====================================
+
+Ce face
+-------
+In fiecare seara, dupa inchiderea bursei americane:
+  1. Descarca preturile pentru S&P 500 + NASDAQ 100 (Yahoo Finance, fara cont).
+  2. Colecteaza stirile zilei din toata lumea (GDELT, fara cont).
+  3. LLM-ul local (Ollama, model qwen2.5:7b) noteaza fiecare stire relevanta:
+     pe cine afecteaza, cat de pozitiva/negativa e, cat de mare e impactul.
+  4. LLM-ul alege 5 companii pentru ziua urmatoare si da probabilitati de crestere
+     pentru 1 zi, 5 zile si 21 de zile de bursa.
+  5. Jocul cu monede: 1000 de monede virtuale. Alegerile se "cumpara" la deschiderea
+     zilei urmatoare si se "vand" la inchidere. In paralel joaca:
+       - un jucator ALEATOR (5 companii la intamplare),
+       - S&P 500 (toate monedele in SPY).
+  6. La urmatoarea rulare, totul se verifica automat cu realitatea, iar LLM-ul
+     primeste istoricul propriilor alegeri ca sa invete din el.
+
+Instalare (o singura data)
+--------------------------
+  1. Dezarhiveaza folderul intr-un loc permanent, de exemplu C:\BursaAI
+     (nu il lasa in Downloads, scurtatura de pe Desktop trimite aici).
+  2. Dublu-click pe instaleaza.bat.
+     Instaleaza automat Python 3.12 si Ollama (daca lipsesc), bibliotecile
+     si modelul LLM (~4.7 GB). Dureaza 10-30 de minute, in functie de internet.
+     Daca Windows afiseaza "Windows a protejat computerul":
+     "Mai multe informatii" -> "Ruleaza oricum".
+  3. La final apare pe Desktop iconita "Bursa AI".
+
+Folosire
+--------
+  - Dublu-click pe "Bursa AI" de pe Desktop. Se deschide in browser
+    (http://localhost:8501). Aplicatia ruleaza doar pe calculatorul tau.
+  - Apasa "Porneste analiza" o data pe zi, DUPA 23:00 ora Romaniei
+    (dupa inchiderea bursei din New York). Dureaza 5-20 de minute.
+  - Daca rulezi de doua ori in aceeasi seara, a doua oara doar verifica rezultatele.
+  - In weekend nu are sens sa rulezi (bursa e inchisa), dar nu strica nimic.
+
+Taburi
+------
+  Azi        - cele 5 alegeri, probabilitatile si motivul fiecareia
+  Monede     - LLM vs Aleator vs S&P 500, grafic si istoric
+  Stiri      - stirile analizate, sortate dupa impact
+  Calibrare  - cat de bune sunt probabilitatile (apare dupa cateva zile)
+  Jurnal     - log-ul fiecarei rulari
+
+Setari (config.json, se editeaza cu Notepad)
+--------------------------------------------
+  model                    - modelul Ollama (implicit qwen2.5:7b, potrivit pentru 8 GB VRAM)
+  max_headlines_to_analyze - cate stiri analizeaza LLM-ul (mai multe = mai lent)
+  finnhub_api_key          - optional: cheie gratuita de pe finnhub.io pentru stiri
+                             financiare suplimentare
+  Dupa ce schimbi modelul, descarca-l: deschide Command Prompt si scrie
+     ollama pull NUME_MODEL
+
+Datele
+------
+  Toate datele stau in folderul data\ (bursa.db). Ca sa o iei de la zero,
+  sterge fisierul data\bursa.db.
+
+Important
+---------
+  Este un experiment de cercetare. Monedele sunt virtuale. Nu folosi alegerile
+  pentru bani reali pana cand, dupa luni de zile, linia LLM nu bate constant
+  liniile Aleator si S&P 500.
